@@ -1,0 +1,26 @@
+{
+  "name": "outx",
+  "displayName": "OutX",
+  "version": "2.0.0",
+  "description": "OutX for AI agents: LinkedIn and Reddit listening with watchlists, the posts they catch, and LinkedIn reads and actions, with the rules an agent must follow.",
+  "author": {
+    "name": "OutX",
+    "url": "https://outx.ai"
+  },
+  "homepage": "https://outx.ai",
+  "repository": "https://github.com/outxhq/outx-agent",
+  "license": "MIT",
+  "keywords": [
+    "outx",
+    "linkedin",
+    "reddit",
+    "social-listening",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "outx": {
+      "url": "https://mcp.outx.ai"
+    }
+  }
+}

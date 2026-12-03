@@ -1,0 +1,8 @@
+# Exceptions for scripts/check-public-names.mjs.
+#
+# One entry per line: "path" exempts the whole file, "path :: text" exempts only
+# lines that contain that text (a binary file needs the path-only form). Put the
+# reason on a comment line above each entry.
+# Keep this list short: every entry is a name that stays public.
+#
+# No entries on 2026-12-01: the public files on main were clean.

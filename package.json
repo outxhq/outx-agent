@@ -1,0 +1,53 @@
+{
+  "name": "outx-mcp-server",
+  "version": "2.0.0",
+  "description": "MCP server for OutX: LinkedIn and Reddit social listening, LinkedIn data and actions",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "skills/outx/SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "outx-mcp-server": "dist/index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "node scripts/check-public-names.mjs && node --import tsx --test test/*.test.ts"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "outx",
+    "linkedin",
+    "social-listening",
+    "linkedin-api",
+    "ai-agents"
+  ],
+  "author": "OutX AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/outxhq/outx-agent.git"
+  },
+  "homepage": "https://outx.ai",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bugs": {
+    "url": "https://github.com/outxhq/outx-agent/issues"
+  }
+}
