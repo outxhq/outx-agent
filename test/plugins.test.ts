@@ -30,3 +30,15 @@ test("the Claude Code plugin ships the skill and no server; the others point at 
 test("npm ships the skill file", () => {
   assert.ok(pkg.files.includes("skills/outx/SKILL.md"));
 });
+
+// The MCP registry refuses a publish when the npm package's mcpName differs
+// from the server name, or when the package version is not on npm.
+test("server.json matches the npm package and points at the hosted link", () => {
+  const server = read("server.json");
+  assert.equal(server.name, pkg.mcpName);
+  assert.equal(server.version, pkg.version);
+  assert.ok(server.description.length <= 100, "the registry caps the description at 100 characters");
+  assert.deepEqual(server.remotes, [{ type: "streamable-http", url: HOSTED }]);
+  assert.equal(server.packages[0].identifier, pkg.name);
+  assert.equal(server.packages[0].version, pkg.version);
+});

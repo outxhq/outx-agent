@@ -1,6 +1,6 @@
 {
   "name": "outx",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "OutX for AI agents: LinkedIn and Reddit listening with watchlists, the posts they catch, and LinkedIn reads and actions, with the rules an agent must follow.",
   "contextFileName": "skills/outx/SKILL.md",
   "mcpServers": {
