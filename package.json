@@ -1,6 +1,7 @@
 {
   "name": "outx-mcp-server",
-  "version": "2.0.0",
+  "version": "2.0.1",
+  "mcpName": "ai.outx/outx",
   "description": "MCP server for OutX: LinkedIn and Reddit social listening, LinkedIn data and actions",
   "main": "dist/index.js",
   "files": [

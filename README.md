@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/outx-mcp-server.svg)](https://www.npmjs.com/package/outx-mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-The OutX MCP server lets an AI agent (Claude, Claude Code, Codex, Cursor, ChatGPT and any other MCP client) use [OutX](https://outx.ai): watchlists that listen for posts on LinkedIn and Reddit, the posts they catch, LinkedIn profile and company lookups, and LinkedIn likes, comments and messages.
+The OutX MCP server lets an AI agent (Claude, Claude Code, Codex, Cursor (now the Grok Build desktop app), ChatGPT and any other MCP client) use [OutX](https://outx.ai): watchlists that listen for posts on LinkedIn and Reddit, the posts they catch, LinkedIn profile and company lookups, and LinkedIn likes, comments and messages.
 
 OutX listens on LinkedIn, Reddit, X and 50+ forums. These tools cover LinkedIn and Reddit.
 
@@ -17,9 +17,9 @@ https://mcp.outx.ai
 
 - **Claude Code:** `claude mcp add --transport http outx https://mcp.outx.ai`, then run `/mcp` in Claude Code to sign in.
 - **Codex:** `codex mcp add outx --url https://mcp.outx.ai`, then `codex mcp login outx`.
-- **Cursor:** add `{"mcpServers": {"outx": {"url": "https://mcp.outx.ai"}}}` to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project.
-- **Claude.ai and Claude Desktop:** Settings, then Connectors, then Add custom connector, with the link above.
-- **ChatGPT:** Settings, then Connectors, then add a custom connector with the link above.
+- **Cursor (now the Grok Build desktop app):** add `{"mcpServers": {"outx": {"url": "https://mcp.outx.ai"}}}` to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project.
+- **Grok Build terminal:** `grok mcp add --transport http outx https://mcp.outx.ai`.
+- **Claude.ai, Claude Desktop and ChatGPT:** follow the steps for [Claude](https://www.outx.ai/docs/mcp/client-setup#claude) and [ChatGPT](https://www.outx.ai/docs/mcp/client-setup#chatgpt), with the link above.
 
 Both tool sets are on by default. To list only the watchlist tools, connect to `https://mcp.outx.ai?sets=mentions`; for only the LinkedIn tools, `?sets=linkedin`.
 
@@ -54,7 +54,7 @@ args = ["-y", "outx-mcp-server"]
 OUTX_API_KEY = "your-api-key"
 ```
 
-### Cursor
+### Cursor (now the Grok Build desktop app)
 
 Add this to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project:
 
@@ -115,7 +115,8 @@ The codes are `not_found`, `plan_limit`, `extension_needed`, `bad_input`, `rate_
 This repo also installs as a plugin or extension, so the skill and the hosted link come in one step:
 
 - **Claude Code:** `/plugin marketplace add outxhq/outx-agent`, then `/plugin install outx@outx-agent`. It adds the skill; add the server with the hosted command above.
-- **Cursor:** `.cursor-plugin/` holds the plugin with the skill and the hosted server.
+- **Cursor (now the Grok Build desktop app):** `.cursor-plugin/` holds the plugin with the skill and the hosted server.
+- **Grok Build:** `.grok-plugin/` holds the plugin with the skill and the hosted server.
 - **Gemini CLI:** `gemini extensions install https://github.com/outxhq/outx-agent`.
 - **Any agent that reads `mcp.json`:** the file at the root points at the hosted server.
 
@@ -210,7 +211,7 @@ Email [support@outx.ai](mailto:support@outx.ai) with what you asked the agent, t
 
 ## Documentation
 
-- [MCP guide](https://outx.ai/docs/integrations/mcp)
+- [MCP guide](https://www.outx.ai/docs/mcp/introduction)
 - [API reference](https://outx.ai/docs/api-reference/introduction)
 - [Rate limits](https://outx.ai/docs/api-reference/rate-limits)
 - [LinkedIn safety guide](https://outx.ai/docs/resources/linkedin-safety)

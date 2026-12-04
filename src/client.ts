@@ -255,6 +255,15 @@ export class OutxClient {
           (task_output
             ? JSON.stringify(task_output)
             : "no reason reported by the extension");
+        // LinkedIn's own limit code, such as the weekly invitation limit. The
+        // hosted server maps it the same way.
+        if (/FUSE_LIMIT_EXCEEDED/.test(reason)) {
+          throw new ToolError(
+            "rate_limited",
+            `Task ${taskId} failed: LinkedIn refused it with FUSE_LIMIT_EXCEEDED, its code for a usage limit such as the weekly invitation limit. ${UNTRUSTED} Reason: ${reason}`,
+            "A LinkedIn limit is reached, such as the weekly invitation limit; try again next week. Tell the person, and do not call again now."
+          );
+        }
         // An older API build does not send `retryable` at all; that is not a
         // yes. The reason comes from the extension and can quote LinkedIn text.
         throw new ToolError(
