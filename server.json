@@ -1,13 +1,20 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.outxhq/outx-agent",
+  "name": "ai.outx/outx",
   "title": "OutX",
   "description": "LinkedIn and Reddit social listening, plus LinkedIn reads and actions, for AI agents.",
   "repository": {
     "url": "https://github.com/outxhq/outx-agent",
     "source": "github"
   },
-  "websiteUrl": "https://outx.ai",
+  "websiteUrl": "https://www.outx.ai/docs/mcp/introduction",
+  "icons": [
+    {
+      "src": "https://www.outx.ai/assets/icons/logo-nobg.png",
+      "mimeType": "image/png",
+      "sizes": ["500x500"]
+    }
+  ],
   "version": "2.0.1",
   "remotes": [
     {
@@ -21,6 +28,7 @@
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "outx-mcp-server",
       "version": "2.0.1",
+      "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
       },

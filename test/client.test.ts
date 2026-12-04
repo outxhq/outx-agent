@@ -131,6 +131,18 @@ test("a failed LinkedIn action says it is not safe to retry", async () => {
   });
 });
 
+test("a task LinkedIn refused with FUSE_LIMIT_EXCEEDED fails as rate_limited, not safe to retry", async () => {
+  stubFetch(() => new Response(JSON.stringify({ data: { status: "failed", error: "Error: FUSE_LIMIT_EXCEEDED", retryable: false } }), { status: 200 }));
+  await assert.rejects(new OutxClient("key").pollTask("t-fuse"), (err: unknown) => {
+    assert.ok(err instanceof ToolError);
+    assert.equal(err.code, "rate_limited");
+    assert.equal(err.retryable, false);
+    assert.match(err.message, /FUSE_LIMIT_EXCEEDED/);
+    assert.match(err.fix, /try again next week/);
+    return true;
+  });
+});
+
 const status = (data: unknown, code = 200) => () => new Response(JSON.stringify(data), { status: code });
 type Pending = { status: string; api_agent_task_id: string };
 
