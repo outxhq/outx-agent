@@ -114,7 +114,7 @@ The codes are `not_found`, `plan_limit`, `extension_needed`, `bad_input`, `rate_
 
 This repo also installs as a plugin or extension, so the skill and the hosted link come in one step:
 
-- **Claude Code:** `/plugin marketplace add outxhq/outx-agent`, then `/plugin install outx@outx-agent`. It adds the skill; add the server with the hosted command above.
+- **Claude Code:** `/plugin marketplace add outxhq/outx-agent`, then `/plugin install outx@outx-agent`. It adds the skill and the hosted server; run `/mcp` to sign in.
 - **Cursor:** `.cursor-plugin/` holds the plugin with the skill and the hosted server.
 - **Gemini CLI:** `gemini extensions install https://github.com/outxhq/outx-agent`.
 - **Any agent that reads `mcp.json`:** the file at the root points at the hosted server.

@@ -17,14 +17,25 @@ test("every plugin file is valid JSON with the package version", () => {
   }
 });
 
-test("the Claude Code plugin ships the skill and no server; the others point at the hosted link", () => {
+test("every plugin ships the skill and points at the hosted link", () => {
   const claude = read(".claude-plugin/plugin.json");
   assert.deepEqual(claude.skills, ["./skills/outx"]);
-  assert.equal(claude.mcpServers, undefined);
+  assert.deepEqual(claude.mcpServers, { outx: { type: "http", url: HOSTED } });
   assert.equal(read("gemini-extension.json").mcpServers.outx.httpUrl, HOSTED);
   assert.equal(read(".grok-plugin/plugin.json").mcpServers.outx.url, HOSTED);
   assert.equal(read(".cursor-plugin/plugin.json").mcpServers.outx.url, HOSTED);
   assert.deepEqual(read("mcp.json"), { outx: { type: "http", url: HOSTED } });
+});
+
+test("server.json lists the hosted link and the npm package at its published version", () => {
+  const server = read("server.json");
+  assert.equal(server.name, "ai.outx/outx");
+  assert.equal(pkg.mcpName, server.name);
+  assert.deepEqual(server.remotes, [{ type: "streamable-http", url: HOSTED }]);
+  const npm = server.packages.find((p: { registryType: string }) => p.registryType === "npm");
+  assert.equal(npm.identifier, pkg.name);
+  assert.equal(npm.version, pkg.version);
+  assert.ok(npm.environmentVariables.some((v: { name: string }) => v.name === "OUTX_API_KEY"));
 });
 
 test("npm ships the skill file", () => {
