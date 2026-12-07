@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.outx/outx",
   "title": "OutX",
-  "description": "LinkedIn and Reddit social listening, plus LinkedIn reads and actions, for AI agents.",
+  "description": "Social listening for your AI agents across LinkedIn, Reddit, X and 50+ forums.",
   "repository": {
     "url": "https://github.com/outxhq/outx-agent",
     "source": "github"
   },
-  "websiteUrl": "https://www.outx.ai/docs/mcp/introduction",
+  "websiteUrl": "https://www.outx.ai/mcp",
   "icons": [
     {
       "src": "https://www.outx.ai/assets/icons/logo-nobg.png",
