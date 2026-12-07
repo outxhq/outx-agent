@@ -56,7 +56,7 @@ for (const section of SECTIONS) {
 }
 
 lines.push(
-  "> **Chrome extension:** on a paid plan or trial, listening works with nothing to install. The free plan runs through your own [Chrome extension](https://outx.ai/docs/resources/chrome-extension). Anything that acts as you on LinkedIn (likes, comments, messages, profile lookups) uses your extension on every plan, and so do company watchlists. Each tool that needs it says so in its description."
+  "> **Chrome extension:** on a paid plan or trial, listening works with nothing to install. The free plan runs through your own [Chrome extension](https://www.outx.ai/docs/resources/chrome-extension). Anything that acts as you on LinkedIn (likes, comments, messages, profile lookups) uses your extension on every plan, and so do company watchlists. Each tool that needs it says so in its description."
 );
 
 const BEGIN = "<!-- BEGIN GENERATED TOOL TABLE -->";

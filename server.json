@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.outx/outx",
+  "title": "OutX",
+  "description": "Social listening for your AI agents across LinkedIn, Reddit, X and 50+ forums.",
+  "repository": {
+    "url": "https://github.com/outxhq/outx-agent",
+    "source": "github"
+  },
+  "websiteUrl": "https://www.outx.ai/mcp",
+  "icons": [
+    {
+      "src": "https://www.outx.ai/assets/icons/logo-nobg.png",
+      "mimeType": "image/png",
+      "sizes": ["500x500"]
+    }
+  ],
+  "version": "2.0.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.outx.ai"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "outx-mcp-server",
+      "version": "2.0.1",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "OUTX_API_KEY",
+          "description": "Your OutX API key, from https://mentions.outx.ai/api-doc",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "OUTX_TOOLSETS",
+          "description": "Which tool sets to list: mentions, linkedin, or both (the default)",
+          "isRequired": false,
+          "format": "string",
+          "default": "mentions,linkedin"
+        }
+      ]
+    }
+  ]
+}

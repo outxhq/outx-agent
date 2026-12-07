@@ -18,8 +18,8 @@ https://mcp.outx.ai
 - **Claude Code:** `claude mcp add --transport http outx https://mcp.outx.ai`, then run `/mcp` in Claude Code to sign in.
 - **Codex:** `codex mcp add outx --url https://mcp.outx.ai`, then `codex mcp login outx`.
 - **Cursor:** add `{"mcpServers": {"outx": {"url": "https://mcp.outx.ai"}}}` to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project.
-- **Claude.ai and Claude Desktop:** Settings, then Connectors, then Add custom connector, with the link above.
-- **ChatGPT:** Settings, then Connectors, then add a custom connector with the link above.
+- **Grok Build terminal:** `grok mcp add --transport http outx https://mcp.outx.ai`.
+- **Claude.ai, Claude Desktop and ChatGPT:** follow the steps for [Claude](https://www.outx.ai/docs/mcp/client-setup#claude) and [ChatGPT](https://www.outx.ai/docs/mcp/client-setup#chatgpt), with the link above.
 
 Both tool sets are on by default. To list only the watchlist tools, connect to `https://mcp.outx.ai?sets=mentions`; for only the LinkedIn tools, `?sets=linkedin`.
 
@@ -78,7 +78,7 @@ Open Settings, then Developer, then Edit Config. That opens `claude_desktop_conf
 
 ### n8n
 
-In n8n, you can also call the OutX API directly with HTTP Request nodes: base URL `https://api.outx.ai`, Header Auth with the header `x-api-key` set to your API key. The [n8n guide](https://outx.ai/docs/integrations/n8n) has ready workflows.
+In n8n, you can also call the OutX API directly with HTTP Request nodes: base URL `https://api.outx.ai`, Header Auth with the header `x-api-key` set to your API key. The [n8n guide](https://www.outx.ai/docs/integrations/n8n) has ready workflows.
 
 ### Any other MCP client
 
@@ -94,7 +94,7 @@ The agent calls `account_get` and, when the Mentions set is on, `watchlist_list`
 
 ## The Chrome extension
 
-On a paid plan or trial, listening works with nothing to install. The free plan runs through your own [Chrome extension](https://outx.ai/docs/resources/chrome-extension). Anything that acts as you on LinkedIn (likes, comments, messages, profile lookups) uses your extension on every plan. Company watchlists also need it on every plan.
+On a paid plan or trial, listening works with nothing to install. The free plan runs through your own [Chrome extension](https://www.outx.ai/docs/resources/chrome-extension). Anything that acts as you on LinkedIn (likes, comments, messages, profile lookups) uses your extension on every plan. Company watchlists also need it on every plan.
 
 When the extension is needed and missing, the tool answers with the error code `extension_needed` and the steps to fix it, with the install link.
 
@@ -116,6 +116,7 @@ This repo also installs as a plugin or extension, so the skill and the hosted li
 
 - **Claude Code:** `/plugin marketplace add outxhq/outx-agent`, then `/plugin install outx@outx-agent`. It adds the skill; add the server with the hosted command above.
 - **Cursor:** `.cursor-plugin/` holds the plugin with the skill and the hosted server.
+- **Grok Build:** `.grok-plugin/` holds the plugin with the skill and the hosted server.
 - **Gemini CLI:** `gemini extensions install https://github.com/outxhq/outx-agent`.
 - **Any agent that reads `mcp.json`:** the file at the root points at the hosted server.
 
@@ -158,7 +159,7 @@ Direct LinkedIn reads and actions through the OutX Chrome extension. Slow ones w
 | `linkedin_connection_request_send` | Send a LinkedIn connection request, with an optional note, from the team's oldest admin's account. Get the person's URN from linkedin_profile_get or linkedin_profile_search first. |
 | `linkedin_task_status` | Check a slow LinkedIn task: pass the api_agent_task_id another linkedin tool, such as linkedin_profile_search, handed back as pending, as task_id. The server waits up to 25 seconds per call. |
 
-> **Chrome extension:** on a paid plan or trial, listening works with nothing to install. The free plan runs through your own [Chrome extension](https://outx.ai/docs/resources/chrome-extension). Anything that acts as you on LinkedIn (likes, comments, messages, profile lookups) uses your extension on every plan, and so do company watchlists. Each tool that needs it says so in its description.
+> **Chrome extension:** on a paid plan or trial, listening works with nothing to install. The free plan runs through your own [Chrome extension](https://www.outx.ai/docs/resources/chrome-extension). Anything that acts as you on LinkedIn (likes, comments, messages, profile lookups) uses your extension on every plan, and so do company watchlists. Each tool that needs it says so in its description.
 
 <!-- END GENERATED TOOL TABLE -->
 
@@ -210,11 +211,11 @@ Email [support@outx.ai](mailto:support@outx.ai) with what you asked the agent, t
 
 ## Documentation
 
-- [MCP guide](https://outx.ai/docs/integrations/mcp)
-- [API reference](https://outx.ai/docs/api-reference/introduction)
-- [Rate limits](https://outx.ai/docs/api-reference/rate-limits)
-- [LinkedIn safety guide](https://outx.ai/docs/resources/linkedin-safety)
-- [All AI options (MCP, skill file, llms.txt)](https://outx.ai/docs/ai)
+- [MCP guide](https://www.outx.ai/docs/mcp/introduction)
+- [API reference](https://www.outx.ai/docs/api-reference/introduction)
+- [Rate limits](https://www.outx.ai/docs/api-reference/rate-limits)
+- [LinkedIn safety guide](https://www.outx.ai/docs/resources/linkedin-safety)
+- [All AI options (MCP, skill file, llms.txt)](https://www.outx.ai/docs/ai)
 
 ## Development
 
